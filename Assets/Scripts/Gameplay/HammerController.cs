@@ -2,6 +2,9 @@
 using Mirror;
 using UnityEngine;
 
+using System.Collections.Generic;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class HammerController : MonoBehaviour
@@ -43,6 +46,29 @@ public class HammerController : MonoBehaviour
             return;
 
         Vector2 cursorPosition = input.CursorPosition;
+
+        if (input.ActiveDevice ==
+                WhackInput.DeviceKind.Touchscreen &&
+            EventSystem.current != null)
+        {
+            var eventData = new PointerEventData(EventSystem.current)
+            {
+                position = cursorPosition
+            };
+
+            var uiHits = new List<RaycastResult>();
+
+            EventSystem.current.RaycastAll(eventData, uiHits);
+
+            foreach (RaycastResult uiHit in uiHits)
+            {
+                if (uiHit.gameObject.GetComponentInParent<Selectable>()
+                    != null)
+                {
+                    return;
+                }
+            }
+        }
 
         Ray ray = gameCamera.ScreenPointToRay(
             new Vector3(cursorPosition.x, cursorPosition.y, 0f)

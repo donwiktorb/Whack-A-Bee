@@ -12,7 +12,8 @@ public class WhackInput : MonoBehaviour
         KeyboardMouse,
         Xbox,
         PlayStation,
-        OtherGamepad
+        OtherGamepad,
+        Touchscreen
     }
 
     public static WhackInput Instance { get; private set; }
@@ -129,6 +130,11 @@ public class WhackInput : MonoBehaviour
         else if (owner is Keyboard || owner is Mouse)
         {
             gamepad = null;
+        } else if (owner is Touchscreen)
+        {
+            mouse = null;
+            keyboard = null;
+            gamepad = null;
         }
         bool mouseUsed = mouse != null &&
             (mouse.delta.ReadValue().sqrMagnitude > 9f ||
@@ -172,6 +178,10 @@ public class WhackInput : MonoBehaviour
         {
             cursorPosition += movement *
                 cursorSpeed * Time.unscaledDeltaTime;
+        }
+        else if (owner is Touchscreen)
+        {
+            cursorPosition = pointer.ReadValue<Vector2>();
         }
         else if (mouse != null)
         {
@@ -236,6 +246,8 @@ public class WhackInput : MonoBehaviour
 
             if (device is Gamepad pad)
                 SetActiveDevice(IdentifyGamepad(pad));
+            else if (device is Touchscreen)
+                SetActiveDevice(DeviceKind.Touchscreen);
         }
     }
 
@@ -275,7 +287,10 @@ public class WhackInput : MonoBehaviour
             return;
 
         ActiveDevice = device;
-        usingGamepad = device != DeviceKind.KeyboardMouse;
+        usingGamepad =
+            device == DeviceKind.Xbox ||
+            device == DeviceKind.PlayStation ||
+            device == DeviceKind.OtherGamepad;
 
         RefreshDeviceLabel();
         DeviceChanged?.Invoke(device);
@@ -291,6 +306,7 @@ public class WhackInput : MonoBehaviour
             DeviceKind.Xbox => "CONTROLLER: XBOX",
             DeviceKind.PlayStation => "CONTROLLER: PLAYSTATION",
             DeviceKind.OtherGamepad => "CONTROLLER: GAMEPAD",
+            DeviceKind.Touchscreen => "TOUCHSCREEN",
             _ => "MOUSE / KEYBOARD"
         };
     }

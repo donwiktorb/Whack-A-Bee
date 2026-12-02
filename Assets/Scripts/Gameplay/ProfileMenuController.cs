@@ -463,6 +463,13 @@ public class ProfileMenuController : MonoBehaviour
 
     private static InputDevice DetectStartDevice()
     {
+        Touchscreen touchscreen = Touchscreen.current;
+
+        if (touchscreen != null &&
+            touchscreen.primaryTouch.press.wasPressedThisFrame)
+        {
+            return touchscreen;
+        }
         Keyboard keyboard = Keyboard.current;
 
         if (keyboard != null &&
@@ -627,7 +634,9 @@ public class ProfileMenuController : MonoBehaviour
 
         if (PrimaryDevice == null)
         {
-            if (Keyboard.current != null)
+            if (Application.isMobilePlatform && Touchscreen.current != null)
+                PrimaryDevice = Touchscreen.current;
+            else if (Keyboard.current != null)
                 PrimaryDevice = Keyboard.current;
             else if (Mouse.current != null)
                 PrimaryDevice = Mouse.current;

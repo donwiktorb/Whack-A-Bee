@@ -83,3 +83,13 @@
     - Dodano możliwość symulacji niedozwolonej domeny w Unity Editor
     - Dodano test weryfikacji operacji po stronie serwera DSW Cloud API
     - Przetestowano akceptowanie poprawnej operacji +50 i odrzucanie nieprawidłowej operacji +5000
+8.
+    - Skonfigurowano projekt Unity do budowania gry na platformę Android
+    - Przygotowano build APK z wykorzystaniem IL2CPP i architektury ARM64
+    - Zainstalowano i uruchomiono grę na fizycznym telefonie z Androidem
+    - Dodano obsługę sterowania dotykowego z wykorzystaniem Unity Input System
+    - Zaimplementowano trafianie w cele poprzez dotknięcie ekranu
+    - Dostosowano wybór profilu użytkownika do obsługi ekranu dotykowego
+    - Dodano obsługę obu orientacji poziomych za pomocą Auto Rotation
+    - Przetestowano działanie rozgrywki i sterowania na telefonie
+    - Zachowano kompatybilność sterowania z wersją Windows
